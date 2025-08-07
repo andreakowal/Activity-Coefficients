@@ -13,6 +13,26 @@ z_co = -1 #Net charge, including sign, of the co-ion
 
 gamma_manning = get_activity_coefficient_manning(xi, C_fix, Cs, type, nu_counter, nu_co, z_counter, z_co)
 
-print("Activity coefficient:", gamma_manning)
+print("Activity coefficient (Manning):", gamma_manning)
 
 #Calculating activity coefficient of solutions using Pitzer equations
+from pyEQL.solution import Solution
+
+#Define solution
+sol = Solution({
+    "Na+": "2 mol/L",
+    "Cl-": "2 mol/L"
+})
+
+#Input parameters
+solution_nu_counter = 1
+solution_nu_co = 1
+
+#Get individual activity coefficients
+gamma_cation = sol.get_activity_coefficient("Na+").magnitude
+gamma_anion = sol.get_activity_coefficient("Cl-").magnitude
+
+#Calculate mean activity coefficient for solution
+gamma_pitzer = (gamma_cation * gamma_anion)**(1/(solution_nu_counter+solution_nu_co))
+
+print("Activity Coefficient (Pitzer):", gamma_pitzer)
