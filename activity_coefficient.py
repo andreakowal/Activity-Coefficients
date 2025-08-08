@@ -19,7 +19,7 @@ print("Activity coefficient (Manning):", gamma_manning)
 from pyEQL.solution import Solution
 
 #Define solution
-sol = Solution({
+solution = Solution({
     "Na+": "2 mol/L",
     "Cl-": "2 mol/L"
 })
@@ -29,8 +29,8 @@ solution_nu_counter = 1
 solution_nu_co = 1
 
 #Get individual activity coefficients
-gamma_cation = sol.get_activity_coefficient("Na+").magnitude
-gamma_anion = sol.get_activity_coefficient("Cl-").magnitude
+gamma_cation = solution.get_activity_coefficient("Na+").magnitude
+gamma_anion = solution.get_activity_coefficient("Cl-").magnitude
 
 #Calculate mean activity coefficient for solution
 gamma_pitzer = (gamma_cation * gamma_anion)**(1/(solution_nu_counter+solution_nu_co))
